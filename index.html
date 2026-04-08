@@ -3,275 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LC Joyas | Elegancia que trasciende el tiempo</title>
-    <style>
-        :root {
-            --oro: #D4AF37;
-            --negro: #1a1a1a;
-            --blanco: #ffffff;
-            --gris-claro: #f4f4f4;
-            --fuente-serif: 'Playfair Display', serif;
-            --fuente-sans: 'Montserrat', sans-serif;
-        }
-
-        body {
-            margin: 0;
-            font-family: var(--fuente-sans);
-            color: var(--negro);
-            line-height: 1.6;
-            scroll-behavior: smooth; /* Desplazamiento suave */
-        }
-
-        /* Navegación */
-        nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 20px 5%; background: var(--blanco);
-            border-bottom: 1px solid #eee; position: sticky;
-            top: 0; z-index: 1000;
-        }
-
-        .logo { font-family: var(--fuente-serif); font-size: 1.8rem; font-weight: bold; letter-spacing: 2px; }
-        
-        .nav-links a {
-            text-decoration: none; color: var(--negro); margin-left: 25px;
-            font-size: 0.9rem; text-transform: uppercase; cursor: pointer;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover { color: var(--oro); }
-
-        /* Banner Principal */
-        .hero {
-            height: 80vh;
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=2070') center/cover;
-            display: flex; flex-direction: column; justify-content: center;
-            align-items: center; color: var(--blanco); text-align: center;
-        }
-
-        .hero h1 { font-family: var(--fuente-serif); font-size: 3.5rem; margin-bottom: 20px; }
-        
-        .cta-container { display: flex; gap: 20px; }
-        
-        .btn {
-            padding: 15px 30px; text-decoration: none; text-transform: uppercase;
-            font-size: 0.8rem; letter-spacing: 1px; transition: 0.3s;
-            cursor: pointer; border: none; font-family: var(--fuente-sans);
-        }
-        
-        .btn-gold { background: var(--oro); color: var(--blanco); }
-        .btn-outline { border: 1px solid var(--blanco); color: var(--blanco); background: transparent; }
-        .btn-gold:hover { background: #b5952f; }
-        .btn-outline:hover { background: var(--blanco); color: var(--negro); }
-
-        /* Secciones */
-        .section { padding: 80px 10%; text-align: center; }
-        
-        .grid-joyas {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px; margin-top: 40px;
-        }
-
-        .item-joya {
-            background: var(--gris-claro); padding: 20px;
-            border-bottom: 3px solid transparent; transition: 0.3s;
-        }
-        .item-joya:hover { border-color: var(--oro); transform: translateY(-5px); }
-        
-        .imagen-joya {
-            height: 200px; background-size: cover; background-position: center; margin-bottom: 15px;
-        }
-
-        .footer { background: var(--negro); color: var(--blanco); padding: 40px 10%; text-align: center; font-size: 0.8rem; }
-
-        /* VENTANAS MODALES (Formularios flotantes) */
-        .modal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7); z-index: 2000;
-            justify-content: center; align-items: center;
-            backdrop-filter: blur(5px);
-        }
-
-        .modal-content {
-            background: var(--blanco); padding: 40px; width: 90%; max-width: 400px;
-            text-align: center; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        .cerrar-modal {
-            position: absolute; top: 15px; right: 20px; font-size: 1.5rem;
-            cursor: pointer; color: #999; transition: 0.3s;
-        }
-        .cerrar-modal:hover { color: var(--negro); }
-
-        .form-group { margin-bottom: 20px; text-align: left; }
-        .form-group label { display: block; font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase; }
-        .form-group input {
-            width: 100%; padding: 10px; border: 1px solid #ccc; outline: none; box-sizing: border-box;
-        }
-        .form-group input:focus { border-color: var(--oro); }
-        
-        .enlace-modal { color: var(--oro); cursor: pointer; text-decoration: underline; font-size: 0.85rem;}
-
-    </style>
+    <title>LC Joyas | Exclusividad y Elegancia</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="bg-[#fdfcfb] text-[#1a1a1a]">
 
-    <!-- Navegación -->
-    <nav>
-        <div class="logo">LC JOYAS</div>
-        <div class="nav-links">
-            <a href="#catalogo">Catálogo</a>
-            <a onclick="alert('Funcionalidad de personalización en 3D próximamente.')">Personalización</a>
-            <a href="#nosotros">Nosotros</a>
-            <a onclick="abrirModal('modalLogin')">Cuenta</a>
+    <!-- PUERTA DE ENLACE (LOGIN) -->
+    <div id="auth-gateway" class="fixed inset-0 z-[100] bg-[#fdfcfb] flex items-center justify-center p-6">
+        <div class="max-w-md w-full bg-white p-10 shadow-2xl rounded-3xl border border-gray-100 text-center">
+            <h1 class="font-serif text-4xl tracking-widest uppercase font-light mb-2">LC Joyas</h1>
+            <p class="text-xs uppercase tracking-[0.3em] text-gray-400 mb-10">Exclusividad en cada detalle</p>
+            
+            <form id="login-form" class="space-y-6 text-left">
+                <div>
+                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-2 block">Correo Electrónico</label>
+                    <input type="email" required class="w-full border-b border-gray-200 py-3 text-sm focus:border-black outline-none transition-colors bg-transparent" placeholder="tu@email.com">
+                </div>
+                <div>
+                    <label class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-2 block">Contraseña</label>
+                    <input type="password" required class="w-full border-b border-gray-200 py-3 text-sm focus:border-black outline-none transition-colors bg-transparent" placeholder="••••••••">
+                </div>
+                <button type="submit" class="w-full bg-[#1a1a1a] text-white py-4 text-xs uppercase tracking-[0.2em] font-medium hover:bg-black transition-colors">Ingresar</button>
+            </form>
+            <button class="mt-6 text-[10px] uppercase tracking-widest text-gray-400 hover:text-black">¿No tienes cuenta? Regístrate</button>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="fixed w-full z-40 bg-white/80 backdrop-blur-md border-b border-gray-100 h-20 flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full flex items-center justify-between">
+            <div class="hidden lg:flex gap-8 text-xs uppercase tracking-[0.2em] font-medium">
+                <button onclick="showView('home')" class="hover:opacity-50">Inicio</button>
+                <button onclick="showView('tienda')" class="hover:opacity-50">Tienda</button>
+                <button onclick="showView('nosotros')" class="hover:opacity-50">Nosotros</button>
+            </div>
+            <h1 class="font-serif text-3xl tracking-widest uppercase font-light cursor-pointer" onclick="showView('home')">LC Joyas</h1>
+            <div class="flex items-center gap-6">
+                <i data-lucide="shopping-bag" class="w-5 h-5 cursor-pointer"></i>
+            </div>
         </div>
     </nav>
 
-    <!-- Banner -->
-    <header class="hero">
-        <h1>Elegancia que trasciende el tiempo</h1>
-        <div class="cta-container">
-            <a href="#catalogo" class="btn btn-gold">Ver Nueva Colección</a>
-            <a onclick="alert('Inicia sesión para comenzar a diseñar tu joya.'); abrirModal('modalLogin');" class="btn btn-outline">Personalizar mi Joya</a>
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="pt-20">
+        
+        <!-- SECCIÓN INICIO -->
+        <section id="view-home" class="view-section">
+            <div class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+                <img src="https://picsum.photos/seed/luxury-jewelry-hero-10/1920/1080" class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/30"></div>
+                <div class="relative z-10 text-center text-white px-6">
+                    <p class="text-xs uppercase tracking-[0.4em] mb-4">Alta Joyería Artesanal</p>
+                    <h2 class="font-serif text-6xl md:text-8xl font-light mb-8">Brillo Eterno</h2>
+                    <button onclick="showView('tienda')" class="px-10 py-4 bg-white text-black text-xs uppercase tracking-[0.2em] font-medium hover:bg-black hover:text-white transition-colors">Ver Catálogo</button>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 py-32">
+                <div class="text-center mb-20">
+                    <h3 class="font-serif text-4xl font-light mb-4">Nuestro Catálogo</h3>
+                    <div class="w-12 h-[1px] bg-black mx-auto"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12" id="catalog-container">
+                    <!-- El catálogo se carga por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN TIENDA -->
+        <section id="view-tienda" class="view-section hidden max-w-7xl mx-auto px-6 py-20">
+            <h2 class="font-serif text-5xl font-light mb-16">Tienda Exclusiva</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12" id="shop-container">
+                <!-- Los productos se cargan por JS -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN NOSOTROS -->
+        <section id="view-nosotros" class="view-section hidden max-w-7xl mx-auto px-6 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <img src="https://picsum.photos/seed/jewelry-workshop-11/800/1000" class="w-full shadow-2xl rounded-sm">
+                <div class="space-y-8">
+                    <p class="text-xs uppercase tracking-[0.4em] text-gray-400">Nuestra Herencia</p>
+                    <h2 class="font-serif text-6xl font-light">Artesanos de Sueños</h2>
+                    <p class="text-gray-600 leading-relaxed text-lg">Desde 1998, LC Joyas crea piezas que trasciendan generaciones con maestros artesanos.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CHATBOT -->
+    <div id="chat-container" class="fixed bottom-24 right-6 w-80 h-96 bg-white shadow-2xl rounded-2xl flex flex-col z-50 overflow-hidden border border-gray-100 hidden">
+        <div class="bg-black p-4 text-white flex justify-between items-center">
+            <span class="font-serif">Asistente LC</span>
+            <button onclick="toggleChat()"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
-    </header>
-
-    <!-- Catálogo -->
-    <section id="catalogo" class="section">
-        <h2>Piezas Icónicas</h2>
-        <div class="grid-joyas" id="contenedor-joyas">
-            <!-- Joya 1 -->
-            <div class="item-joya">
-                <div class="imagen-joya" style="background-image: url('https://images.unsplash.com/photo-1605100804763-247f67b2548e?auto=format&fit=crop&q=80&w=800');"></div>
-                <h3>Anillo Solitario Oro 18k</h3>
-                <p>Desde $1,200</p>
-            </div>
-            <!-- Joya 2 -->
-            <div class="item-joya">
-                <div class="imagen-joya" style="background-image: url('https://images.unsplash.com/photo-1599643478514-4a48489c09c6?auto=format&fit=crop&q=80&w=800');"></div>
-                <h3>Collar de Diamantes</h3>
-                <p>Desde $2,500</p>
-            </div>
-            <!-- Joya 3 -->
-            <div class="item-joya">
-                <div class="imagen-joya" style="background-image: url('https://images.unsplash.com/photo-1587836374828-cb4387860987?auto=format&fit=crop&q=80&w=800');"></div>
-                <h3>Reloj Heritage Platino</h3>
-                <p>Desde $5,800</p>
-            </div>
-        </div>
-        <br>
-        <button class="btn btn-outline" style="color: var(--negro); border-color: var(--negro); margin-top: 20px;" onclick="cargarMasJoyas()">Ver más joyas</button>
-    </section>
-
-    <!-- Nosotros -->
-    <section id="nosotros" class="section" style="background: var(--gris-claro);">
-        <h2>Artesanía y Compromiso Ético</h2>
-        <p style="max-width: 700px; margin: 0 auto;">
-            Cada una de nuestras piezas es fabricada a mano por maestros artesanos, utilizando metales de minería responsable y gemas certificadas bajo los más altos estándares éticos del Consejo de Joyería Responsable.
-        </p>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>© 2023 LC Joyas. Todos los derechos reservados. | Compromiso Ético y Sostenibilidad</p>
-    </footer>
-
-    <!-- MODAL DE INICIAR SESIÓN -->
-    <div id="modalLogin" class="modal">
-        <div class="modal-content">
-            <span class="cerrar-modal" onclick="cerrarModal('modalLogin')">&times;</span>
-            <h2 style="font-family: var(--fuente-serif);">Bienvenido</h2>
-            <div class="form-group">
-                <label>Correo Electrónico</label>
-                <input type="email" placeholder="ejemplo@correo.com">
-            </div>
-            <div class="form-group">
-                <label>Contraseña</label>
-                <input type="password" placeholder="********">
-            </div>
-            <button class="btn btn-gold" style="width: 100%; margin-bottom: 15px;" onclick="simularLogin()">Iniciar Sesión</button>
-            <p style="font-size: 0.85rem;">¿No tienes una cuenta? <span class="enlace-modal" onclick="cambiarModal('modalLogin', 'modalRegistro')">Regístrate</span></p>
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-2 bg-gray-50 text-sm"></div>
+        <div class="p-4 border-t flex gap-2">
+            <input id="chat-input" type="text" placeholder="Pregunta algo..." class="flex-1 outline-none text-xs">
+            <button onclick="sendMessage()"><i data-lucide="send" class="w-4 h-4"></i></button>
         </div>
     </div>
+    <button onclick="toggleChat()" class="fixed bottom-6 right-6 w-14 h-14 bg-black text-white rounded-full flex items-center justify-center shadow-2xl z-50">
+        <i data-lucide="message-circle"></i>
+    </button>
 
-    <!-- MODAL DE REGISTRO -->
-    <div id="modalRegistro" class="modal">
-        <div class="modal-content">
-            <span class="cerrar-modal" onclick="cerrarModal('modalRegistro')">&times;</span>
-            <h2 style="font-family: var(--fuente-serif);">Crear Cuenta</h2>
-            <div class="form-group">
-                <label>Nombre Completo</label>
-                <input type="text" placeholder="Tu nombre">
-            </div>
-            <div class="form-group">
-                <label>Correo Electrónico</label>
-                <input type="email" placeholder="ejemplo@correo.com">
-            </div>
-            <div class="form-group">
-                <label>Contraseña</label>
-                <input type="password" placeholder="********">
-            </div>
-            <button class="btn btn-gold" style="width: 100%; margin-bottom: 15px;" onclick="simularLogin()">Registrarme</button>
-            <p style="font-size: 0.85rem;">¿Ya tienes cuenta? <span class="enlace-modal" onclick="cambiarModal('modalRegistro', 'modalLogin')">Inicia sesión</span></p>
-        </div>
-    </div>
-
-    <!-- JAVASCRIPT -->
-    <script>
-        // Funciones para abrir y cerrar ventanas Modales (Login/Registro)
-        function abrirModal(idModal) {
-            document.getElementById(idModal).style.display = 'flex';
-        }
-
-        function cerrarModal(idModal) {
-            document.getElementById(idModal).style.display = 'none';
-        }
-
-        function cambiarModal(cerrarId, abrirId) {
-            cerrarModal(cerrarId);
-            abrirModal(abrirId);
-        }
-
-        // Simulación de que el usuario inició sesión
-        function simularLogin() {
-            alert("¡Bienvenido a LC Joyas!");
-            cerrarModal('modalLogin');
-            cerrarModal('modalRegistro');
-            // Cambiamos el texto del menú
-            document.querySelector('.nav-links a:last-child').textContent = "Mi Perfil";
-        }
-
-        // Función para "Ver más allá" (Cargar más joyas al catálogo dinámicamente)
-        const nuevasJoyas = [
-            { nombre: "Pendientes Esmeralda", precio: "$1,850", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800" },
-            { nombre: "Brazalete Zafiro", precio: "$3,200", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=800" },
-            { nombre: "Anillo de Compromiso", precio: "$4,100", img: "https://images.unsplash.com/photo-1605100804763-247f67b2548e?auto=format&fit=crop&q=80&w=800" }
-        ];
-
-        let clickCargarMas = 0;
-
-        function cargarMasJoyas() {
-            if (clickCargarMas === 0) {
-                const contenedor = document.getElementById('contenedor-joyas');
-                
-                nuevasJoyas.forEach(joya => {
-                    // Creamos el elemento HTML para la nueva joya
-                    const div = document.createElement('div');
-                    div.className = 'item-joya';
-                    div.innerHTML = `
-                        <div class="imagen-joya" style="background-image: url('${joya.img}');"></div>
-                        <h3>${joya.nombre}</h3>
-                        <p>Desde ${joya.precio}</p>
-                    `;
-                    contenedor.appendChild(div);
-                });
-                
-                // Cambiar el botón para que parezca que no hay más stock
-                event.target.textContent = "Has visto todo el catálogo";
-                event.target.disabled = true;
-                event.target.style.opacity = "0.5";
-                event.target.style.cursor = "not-allowed";
-                clickCargarMas++;
-            }
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
